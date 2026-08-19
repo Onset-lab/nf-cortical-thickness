@@ -1,0 +1,51 @@
+\033[0;33m USAGE \033[0m
+
+nextflow run main.nf [OPTIONAL_ARGUMENTS] (--input --template_dir)
+
+\033[0;33m Example: \033[0m
+
+nextflow pull Onset-lab/nf-cortical-thickness -r main
+nextflow run Onset-lab/nf-cortical-thickness -r main --input input --template_dir template -with-profile docker
+
+\033[0;33m DESCRIPTION \033[0m
+
+nf-cortical-thickness computes cortical thickness (ANTs antsCorticalThickness.sh / KellyKapowski) from T1-weighted MRI images and reports mean thickness per label of a subject-space atlas.
+
+    --input=/path/to/[root]             Root folder containing multiple subjects. Each subject needs a T1 image
+                                        and an atlas/parcellation image already in the subject's native space.
+
+                                        [root]
+                                        ├── S1
+                                        │   ├── *t1.nii.gz
+                                        │   └── *atlas.nii.gz
+                                        └── S2
+                                            ├── *t1.nii.gz
+                                            └── *atlas.nii.gz
+
+    --template_dir=/path/to/[template]  Folder containing the ANTs OASIS-style template used for brain extraction,
+                                        segmentation and registration (e.g. MICCAI2012-Multi-Atlas-Challenge-Data).
+
+                                        [template]
+                                        ├── T_template0.nii.gz
+                                        ├── T_template0_BrainCerebellum.nii.gz
+                                        ├── T_template0_BrainCerebellumProbabilityMask.nii.gz
+                                        ├── T_template0_BrainCerebellumRegistrationMask.nii.gz
+                                        └── Priors
+                                            ├── priors1.nii.gz
+                                            ├── ...
+                                            └── priors6.nii.gz
+
+\033[0;33m OPTIONAL ARGUMENTS (current value) \033[0m
+
+--output_dir                                Directory where to write the final results.
+                                            By default, will be in ($output_dir)
+
+\033[0;33m AVAILABLE PROFILES (using -profile option (e.g. -profile docker)) \033[0m
+
+docker                                      When this profile is used, the pipeline will use the Docker containers.
+
+apptainer                                   When this profile is used, the pipeline will use the Apptainer containers.
+
+singularity                                 When this profile is used, the pipeline will use the Singularity containers.
+
+slurm                                       When this profile is used, the pipeline will use the Slurm executor.
