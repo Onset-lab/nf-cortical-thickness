@@ -36,6 +36,11 @@ To run with Singularity, use the Singularity profile:
 To run with Apptainer, use the Apptainer profile:  
 `-profile apptainer`
 
+## Template
+
+The `--template_dir` folder (ANTs OASIS-style template, priors, and masks) can be downloaded here:  
+[https://drive.google.com/file/d/1HLOmSl-2G5OUufxu82OJxb9GBQo62wNp/view?usp=sharing](https://drive.google.com/file/d/1HLOmSl-2G5OUufxu82OJxb9GBQo62wNp/view?usp=sharing)
+
 ## Usage
 
 Refer to the **USAGE** section or run the following command for detailed help:  
