@@ -24,7 +24,7 @@ process CORTICAL_THICKNESS_STATS {
 
     check_affine.py $thickness $atlas
 
-    CopyImageHeaderInformation $thickness $atlas 1 1 1
+    CopyImageHeaderInformation $thickness $atlas $atlas 1 1 1
 
     ImageIntensityStatistics 3 $thickness $atlas > raw_stats.txt
 
