@@ -22,6 +22,10 @@ process CORTICAL_THICKNESS_STATS {
     export OMP_NUM_THREADS=1
     export OPENBLAS_NUM_THREADS=1
 
+    check_affine.py $thickness $atlas
+
+    CopyImageHeaderInformation $thickness $atlas 1 1 1
+
     ImageIntensityStatistics 3 $thickness $atlas > raw_stats.txt
 
     awk '{for(i=1;i<=NF;i++) printf "%s%s", \$i, (i<NF?",":"\\n")}' raw_stats.txt > ${prefix}__thickness_stats.csv
